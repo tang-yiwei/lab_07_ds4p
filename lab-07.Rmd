@@ -70,9 +70,42 @@ df <- df %>%
   mutate(date = as.Date(date, format = "%m/%d/%Y"))
 ```
 
-
 ### Exercise 2
 
-...
+```{r visualizaiton}
+df %>% 
+  ggplot(
+    aes(x = date,
+        y = count,
+        color = type
+        )
+  ) +
+  geom_line(size = 1) +
+  theme_minimal() +
+  scale_color_viridis_d() +
+  scale_x_date(
+    limits = c(as.Date("2020-07-12"), as.Date("2020-08-03")),
+    date_breaks = "3 day",
+    date_labels = "%m/%d/%Y"
+  ) +
+  labs(
+    title = "Kansas COVID-19 7-Day Rolling Average of Daily Cases/Per 100K Population",
+    subtitle = "Mask Counties Vs. No-Mask Mandate Counties",
+    x = "",
+    y = "",
+    color = ""
+  ) +
+  theme(axis.text.x = element_text(
+          angle = 45,
+          hjust = 1,
+          size = 8
+        )) +
+  options(
+    repr.plot.width = 30,
+   repr.plot.height = 6
+  )
+  
+```
 
-Add exercise headings as needed.
+
+
