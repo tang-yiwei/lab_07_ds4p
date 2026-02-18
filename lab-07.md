@@ -97,16 +97,11 @@ df %>%
     y = "",
     color = ""
   ) +
-  theme(plot.title.position = "plot",
-        axis.text.x = element_text(
+  theme(axis.text.x = element_text(
           angle = 45,
           hjust = 1,
           size = 8
-        )) +
-  options(
-    repr.plot.width = 30,
-   repr.plot.height = 6
-  )
+        ))
 ```
 
     ## Warning: Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
@@ -117,4 +112,66 @@ df %>%
 
 ![](lab-07_files/figure-gfm/visualizaiton-1.png)<!-- -->
 
-Add exercise headings as needed.
+### Exercise 3
+
+In my visualization, both Mask and No Mask data were plotted on the same
+y axis, making it clearer to see the relationship between the daily
+cases under the two conditions.
+
+### Exercise 4
+
+The data supports that mask mandating county show a decreasing trend of
+daily cases while no mask counties have stable amount of daily cases. It
+is possible that mask mandates were put down in the first place in those
+counties with the worst daily cases. Therefore, I think it will be the
+most valuable if we focus on the trend of the two lines, instead of the
+absolute values of the data points.
+
+### Exercise 5
+
+My visualization shows that counties with mask mandates in general have
+higher number of daily cases with a decreasing trend. On the other hand,
+counties without mask mandates have lower numbers of daily cases, but
+shows no obvious change in trend. The most important factor that
+contribute to this message is the scale of the y axes.
+
+### Exercise 6
+
+The easiest way to confuse the consumer and distort the message is the
+flip the y axis. If the viwers don’t pay attention closely to the scale
+of the y axis, they can easily think that the message was opposite.
+
+### Exercise 7
+
+``` r
+df %>% 
+  ggplot(
+    aes(x = date,
+        y = count,
+        color = type
+        )
+  ) +
+  geom_line(size = 1) +
+  theme_minimal() +
+  scale_color_viridis_d() +
+  scale_x_date(
+    limits = c(as.Date("2020-07-12"), as.Date("2020-08-03")),
+    date_breaks = "3 day",
+    date_labels = "%m/%d/%Y"
+  ) +
+  labs(
+    title = "Kansas COVID-19 7-Day Rolling Average of Daily Cases/Per 100K Population",
+    subtitle = "Mask Counties Vs. No-Mask Mandate Counties",
+    x = "",
+    y = "",
+    color = ""
+  ) +
+  theme(axis.text.x = element_text(
+          angle = 45,
+          hjust = 1,
+          size = 8
+        )) +
+  scale_y_reverse()
+```
+
+![](lab-07_files/figure-gfm/distort-1.png)<!-- -->
